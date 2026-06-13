@@ -1,0 +1,105 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ffecd2 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: #333;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 20px;
+  gap: 32px;
+}
+
+.header {
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, #ff6b9d, #c44dff, #ff8e53);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  color: #888;
+  font-weight: 500;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 20px;
+  border-radius: 24px;
+  transition: background 0.3s ease;
+}
+
+.main:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.footer {
+  width: 100%;
+  max-width: 400px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+}
+
+/* Tablet */
+@media (min-width: 600px) {
+  .app {
+    padding: 60px 40px;
+  }
+  .cat-image {
+    width: 240px !important;
+    height: 264px !important;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .app {
+    padding: 80px 60px;
+  }
+  .cat-image {
+    width: 280px !important;
+    height: 308px !important;
+  }
+  .footer {
+    max-width: 500px;
+  }
+}
+
+/* Touch feedback for mobile */
+@media (hover: none) {
+  .main:hover {
+    background: none;
+  }
+  .main:active {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
